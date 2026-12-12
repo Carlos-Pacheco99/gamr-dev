@@ -82,3 +82,27 @@ Um asset só entra em `Assets/Approved` se:
 - tiver transparência real quando aplicável;
 - estiver tecnicamente utilizável no Construct 2;
 - tiver origem e condições de utilização registadas.
+
+
+## 10. Referência de câmara — demonstração 2.5D do Reddit
+Referência visual aprovada pelo utilizador:
+https://www.reddit.com/r/SoloDevelopment/comments/1sy5cnk/messing_around_with_25d_should_i_continue_or_keep/
+
+### Interpretação para Sussurros da Mata
+- Adoptar a leitura de mundo em diorama 2.5D: terreno com profundidade e elementos com volume aparente, em vez de sprites top-down planos.
+- Câmara oblíqua elevada moderadamente, fixa em rotação e inclinação. O jogador vê o topo do terreno e as faces laterais/frontal dos elementos.
+- A câmara acompanha Leonardo com suavização discreta; Leonardo fica ligeiramente abaixo do centro para deixar espaço visível à frente.
+- Zoom constante durante exploração normal. Não usar zoom automático agressivo nem oscilações de escala. Zoom cinematográfico só em cutscenes ou pontos de interesse e com transição lenta, se vier a ser necessário.
+- Árvores, rochas, edifícios e mobiliário devem conservar geometria/proporções; não deformar ou inclinar as imagens para simular perspectiva. Construir cada elemento com a perspectiva correcta desde a origem.
+- Criar profundidade por composição: chão/base, elementos médios, objectos altos, foreground e sombras de contacto. Usar ordenação por Y para oclusão entre Leonardo e objectos.
+- Personagens e objectos verticais devem parecer assentes no chão, com ponto de ancoragem nos pés/base; evitar aparência de cartões flutuantes. Árvores podem ser sprites recortados, desde que tenham volume visual e sombra coerente.
+- Manter movimento livre em 8 direcções no plano do terreno, sem rodar a câmara com o jogador.
+
+### Regras negativas específicas
+- Não usar perspectiva isométrica rígida de losangos nem vista vertical top-down.
+- Não aplicar distorção de lente, bordas curvadas, inclinação artificial do mapa ou zoom constante.
+- Não desenhar edifícios achatados como texturas esticadas no chão.
+- Não colocar sombras com direcções aleatórias; manter uma direcção de luz coerente.
+
+### Nota de implementação
+O Construct 2 não oferece uma câmara 3D real. A referência será reproduzida com sprites e cenários 2D pré-renderizados em perspectiva coerente, layers de profundidade, parallax subtil e ordenação por Y. A câmara do projecto será uma câmara 2D com scroll suave e zoom fixo, não uma câmara 3D.
